@@ -1,0 +1,67 @@
+.reader article:has(.st-lab) :is(p, li, .callout, .kicker, summary),
+.st-lab .terminal {
+  overflow-wrap: anywhere;
+}
+.st-lab .terminal b,
+.reader .st-lab .terminal b {
+  color: #83ffdf;
+}
+.st-lab .terminal details {
+  border-top: 1px solid #315067;
+  margin: 14px 0;
+  padding-top: 12px;
+}
+.st-lab .terminal summary {
+  color: #bbdffc;
+  cursor: pointer;
+}
+.st-lab .controlbox label.row {
+  flex-wrap: wrap;
+}
+.st-lab .controlbox select {
+  max-width: 100%;
+}
+.st-lab .ad-heading,
+.st-lab .ad-inspect {
+  letter-spacing: 0;
+}
+.st-lab .ad-heading {
+  margin: 12px 0;
+}
+.st-lab .diagram {
+  max-height: 250px;
+}
+.st-rows .ad-scroll {
+  max-height: 350px;
+}
+.st-rows thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.st-strip {
+  display: flex;
+  position: relative;
+  margin: 20px 0 12px;
+  height: 18px;
+  border-radius: 4px;
+  background: #19374d;
+}
+.st-strip span {
+  position: absolute;
+  top: -6px;
+  height: 30px;
+  width: 2px;
+  background: white;
+  box-shadow: 0 0 0 1px #122a40;
+}
+.st-lab .ad-step input {
+  margin: 12px 0 5px;
+  accent-color: #83ffdf;
+}
+@media (max-width: 460px) {
+  .st-lab .ad-inspect {
+    padding: 9px;
+    font-size: 13px;
+  }
+}

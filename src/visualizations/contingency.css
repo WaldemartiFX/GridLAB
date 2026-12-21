@@ -1,0 +1,84 @@
+.reader article:has(.ct-lab) :is(p, li, .callout, .kicker, summary),
+.ct-lab .terminal {
+  overflow-wrap: anywhere;
+}
+.ct-lab .terminal b,
+.reader .ct-lab .terminal b {
+  color: #83ffdf;
+}
+.ct-lab .terminal details {
+  border-top: 1px solid #315067;
+  margin-top: 14px;
+  padding: 12px 0 5px;
+}
+.ct-lab .terminal summary {
+  color: #bbdffc;
+  cursor: pointer;
+}
+.ct-lab .controlbox label.row {
+  flex-wrap: wrap;
+}
+.ct-lab .controlbox select {
+  max-width: 100%;
+}
+.ct-lab .ad-inspect {
+  letter-spacing: 0;
+}
+.ct-nodes {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+}
+.ct-nodes span {
+  background: #124245;
+  color: #83ffdf;
+  padding: 8px 0;
+  border-radius: 4px;
+}
+.ct-nodes .ct-off {
+  color: #ffbf8d;
+  background: #422f23;
+  text-decoration: line-through;
+}
+.ct-rank {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+}
+.ct-rank > div {
+  display: grid;
+  grid-template-columns: 4ch 1fr 9ch;
+  gap: 8px;
+  align-items: center;
+}
+.ct-rank span:last-child {
+  text-align: right;
+}
+.ct-track {
+  background: #18344b;
+  height: 13px;
+  position: relative;
+  border-radius: 4px;
+}
+.ct-track div {
+  height: 100%;
+  border-radius: 4px;
+}
+.ct-track i {
+  position: absolute;
+  top: -3px;
+  height: 19px;
+  width: 2px;
+  box-shadow: 0 0 0 1px #0a1d2c;
+  background: white;
+}
+@media (max-width: 460px) {
+  .ct-lab .ad-inspect {
+    padding: 10px;
+    font-size: 13px;
+  }
+  .ct-rank {
+    font-size: 12px;
+  }
+}

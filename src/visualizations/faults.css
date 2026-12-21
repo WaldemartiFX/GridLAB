@@ -1,0 +1,44 @@
+.sc-lab .terminal {
+  container-type: inline-size;
+}
+.sc-lab .diagram {
+  max-height: 230px;
+  max-width: 490px;
+  margin: auto;
+}
+.sc-lab .ad-network .diagram {
+  max-height: 220px;
+}
+.sc-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.sc-values > div {
+  border-left: 3px solid;
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #102c43;
+  color: #b9d5ee;
+}
+.sc-values b {
+  display: block;
+  color: white;
+  font-size: 15px;
+}
+@container (max-width:410px) {
+  .sc-values > div {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .sc-values b {
+    font-size: 12px;
+  }
+  .sc-lab .ad-heading {
+    font-size: 12px;
+  }
+  .sc-lab .diagram {
+    font-size: 14px;
+  }
+}

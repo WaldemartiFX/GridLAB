@@ -1,0 +1,227 @@
+.ad-editor,
+.ad-board {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ad-editor p {
+  color: var(--soft);
+  margin: 16px 0 0;
+  line-height: 1.8;
+  font-size: 15px;
+}
+.ad-editor select:not(.filter select) {
+  max-width: 100%;
+  min-width: 0;
+}
+.ad-editor label.row {
+  flex-wrap: wrap;
+}
+.ad-flex,
+.ad-tabs,
+.ad-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0;
+}
+.ad-heading {
+  justify-content: space-between;
+  font-size: 13px;
+  color: #63f6d5;
+  letter-spacing: 0.06em;
+  margin: 0 0 8px;
+}
+.ad-flex {
+  justify-content: space-between;
+}
+.ad-tabs .chip {
+  flex: 1;
+  padding: 6px 8px;
+  min-width: 32px;
+}
+.ad-editor .ad-tabs .chip {
+  font-size: 13px;
+}
+.ad-editor .chip[aria-pressed="true"] {
+  background: var(--tint);
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.ad-editor .chip:disabled,
+.ad-board .chip:disabled,
+.ad-step .chip:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ad-list {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0;
+}
+.ad-list .chip {
+  justify-content: flex-start;
+  font-family: var(--mono);
+  font-size: 13px;
+  white-space: normal;
+  text-align: left;
+}
+.ad-editor details,
+.ad-board details {
+  margin-top: 16px;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+.ad-editor summary,
+.ad-board summary {
+  cursor: pointer;
+  font-size: 14px;
+}
+.ad-board details {
+  border-color: #345269;
+}
+.ad-board summary {
+  color: #bcd9ec;
+}
+.ad-network {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(145px, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+.ad-key {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+.terminal .ad-tabs .chip[aria-pressed="true"] {
+  border-color: #63f6d5;
+  background: #12464b;
+  color: #83ffe1;
+}
+.ad-scroll {
+  max-width: 100%;
+  min-width: 0;
+  overflow: auto;
+  margin: 14px 0;
+  scrollbar-color: #578299 #0b2236;
+}
+.terminal .ad-scroll table {
+  border-collapse: separate;
+  border-spacing: 3px;
+  width: 100%;
+  font: 500 13px/1.6 var(--mono);
+  color: #eff9ff;
+  font-variant-numeric: tabular-nums;
+}
+.ad-scroll table caption {
+  font-size: 14px;
+  text-align: left;
+  padding: 0 0 8px;
+  color: #dbf0ff;
+}
+.ad-scroll :is(td, th) {
+  background: #112c43;
+  padding: 7px 9px;
+  border-radius: 5px;
+  text-align: right;
+  white-space: nowrap;
+}
+.ad-scroll th {
+  background: #193c55;
+  color: #b2d8fc;
+  text-align: center;
+}
+.ad-scroll tr th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+.ad-scroll td:has(button) {
+  padding: 0;
+}
+.ad-scroll button {
+  width: 100%;
+  color: inherit;
+  text-align: center;
+  padding: 8px;
+  min-height: 41px;
+  border-radius: 5px;
+}
+.ad-scroll button:hover {
+  background: #204d61;
+}
+.ad-scroll button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+.ad-scroll .ad-hot {
+  background: #16494f;
+  color: #92ffe8;
+  box-shadow: inset 0 0 0 1px #63f6d5;
+}
+.ad-scroll .ad-diag {
+  color: #63f6d5;
+}
+.ad-scroll .ad-zero {
+  color: #9ab1c5;
+}
+.ad-scroll .ad-pivot {
+  color: #ffbe83;
+}
+.ad-inspect,
+.ad-step {
+  padding: 12px 14px;
+  margin: 12px 0;
+  border-radius: 11px;
+  background: #102c43;
+  line-height: 1.8;
+  color: #d3e8fd;
+  font-size: 14px;
+}
+.ad-inspect b {
+  color: #63f6d5;
+}
+.ad-inspect[role="alert"] {
+  border-left: 3px solid #ffb66c;
+  color: #ffce9a;
+}
+.ad-step .row {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.ad-step input {
+  width: 100%;
+}
+@container (max-width:500px) {
+  .ad-network,
+  .terminal:has(.ad-scroll) .pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .ad-key {
+    text-align: center;
+    gap: 2px;
+  }
+  .ad-step,
+  .ad-inspect {
+    padding: 9px;
+    font-size: 13px;
+  }
+  .ad-step .chip {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .terminal .ad-scroll table {
+    font-size: 12px;
+    border-spacing: 2px;
+  }
+  .ad-scroll :is(td, th),
+  .ad-scroll button {
+    padding: 6px 5px;
+  }
+}
+.terminal:has(.ad-scroll),
+.ad-board {
+  container-type: inline-size;
+}

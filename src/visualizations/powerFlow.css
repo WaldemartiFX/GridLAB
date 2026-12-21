@@ -1,0 +1,52 @@
+.pf-lab .terminal .pf-scroll-tip {
+  display: none;
+}
+@container (max-width:560px) {
+  .pf-lab .terminal .pf-scroll-tip {
+    display: block;
+  }
+}
+.pf-buses {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.pf-buses > div {
+  background: #102c43;
+  border-left: 3px solid;
+  border-radius: 6px;
+  padding: 10px;
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+.pf-buses span {
+  color: #b9d5ee;
+}
+.pf-lab .ad-inspect[role="alert"] b {
+  color: #ffce9a;
+}
+.pf-lab .terminal .ad-tabs .chip {
+  flex: 1 1 auto;
+}
+.pf-lab .terminal .ad-network .diagram {
+  max-height: 274px;
+}
+.pf-lab .terminal .ad-flex .chip {
+  font-size: 13px;
+}
+.pf-lab .terminal .ad-key {
+  font-size: 13px;
+}
+@container (max-width:400px) {
+  .pf-buses > div {
+    padding: 7px 5px;
+    font-size: 12px;
+  }
+  .pf-lab .ad-heading {
+    font-size: 12px;
+  }
+  .pf-lab .terminal .ad-tabs .chip {
+    font-size: 12px;
+  }
+}

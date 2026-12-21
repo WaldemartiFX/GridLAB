@@ -1,0 +1,96 @@
+.reader article:has(.se-lab) :is(p, li, .callout, .kicker, summary),
+.se-lab .terminal {
+  overflow-wrap: anywhere;
+}
+.se-lab .terminal b,
+.reader .se-lab .terminal b {
+  color: #83ffdf;
+}
+.se-lab .terminal details {
+  border-top: 1px solid #315067;
+  margin: 14px 0;
+  padding-top: 12px;
+}
+.se-lab .terminal summary {
+  color: #bbdffc;
+  cursor: pointer;
+}
+.se-lab .controlbox label.row {
+  flex-wrap: wrap;
+}
+.se-lab .controlbox select {
+  max-width: 100%;
+}
+.se-lab .ad-heading,
+.se-lab .ad-inspect {
+  letter-spacing: 0;
+}
+.se-lab .ad-heading {
+  margin: 10px 0;
+}
+.se-lab .diagram {
+  max-height: 300px;
+}
+.se-lab .se-matrix .ad-scroll {
+  max-height: 440px;
+}
+.se-matrix thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.se-bar {
+  display: grid;
+  grid-template-columns: 5ch minmax(0, 1fr) 9ch;
+  align-items: center;
+  gap: 6px;
+  margin: 9px 0;
+  font: 500 13px/1.4 var(--mono);
+}
+.se-bar span:last-child {
+  text-align: right;
+}
+.se-tests > div {
+  margin: 12px 0;
+}
+.se-tests > div > div,
+.se-bar > div {
+  position: relative;
+  height: 13px;
+  border-radius: 4px;
+  background: #19374d;
+}
+.se-tests > div > div {
+  margin-top: 6px;
+}
+.se-tests i,
+.se-bar i {
+  display: block;
+  position: absolute;
+  height: 100%;
+  border-radius: 4px;
+}
+.se-tests span,
+.se-bar > div:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  background: white;
+  height: 19px;
+  top: -3px;
+}
+.se-lab .ad-step input {
+  margin: 12px 0 5px;
+  accent-color: #83ffdf;
+}
+@media (max-width: 460px) {
+  .se-bar {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .se-lab .ad-inspect {
+    padding: 9px;
+    font-size: 13px;
+  }
+}

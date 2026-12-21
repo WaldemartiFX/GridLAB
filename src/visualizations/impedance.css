@@ -1,0 +1,40 @@
+.z-lab .controlbox label.row {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.z-lab select {
+  max-width: 100%;
+  min-width: 0;
+}
+.z-lab .terminal {
+  overflow-wrap: anywhere;
+}
+.z-lab .terminal summary {
+  cursor: pointer;
+  color: #bcd9ec;
+  font-size: 14px;
+}
+.z-lab .terminal details {
+  border-top: 1px solid #345269;
+  margin: 14px 0;
+  padding-top: 10px;
+}
+.z-lab .ad-network + .ad-network {
+  border-top: 1px solid #345269;
+  padding-top: 12px;
+  margin-top: 14px;
+}
+.z-lab .ad-key {
+  line-height: 1.75;
+}
+.z-lab .ad-network .diagram {
+  margin: auto;
+  width: 100%;
+  display: block;
+}
+.z-lab .terminal .ad-tabs .chip {
+  white-space: nowrap;
+}
+.z-lab .terminal .ad-tabs .chip:focus-visible {
+  outline: 2px solid white;
+}

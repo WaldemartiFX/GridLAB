@@ -1,0 +1,81 @@
+.uf-lab .terminal {
+  container-type: inline-size;
+}
+.reader .uf-lab .terminal b {
+  color: inherit;
+}
+.uf-lab .diagram {
+  max-height: 208px;
+  display: block;
+  width: 100%;
+  font-size: 13px;
+}
+.uf-lab .ad-heading {
+  letter-spacing: 0;
+}
+.uf-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.uf-pair > div {
+  min-width: 0;
+  border: 1px solid #29465e;
+  border-radius: 12px;
+  background: #0b233a;
+  padding: 10px;
+}
+.uf-caption {
+  font-size: 13px;
+  color: #cfebff;
+}
+@container (max-width:620px) {
+  .uf-pair {
+    grid-template-columns: 1fr;
+  }
+  .uf-pair .diagram {
+    max-height: 145px;
+  }
+}
+.uf-bars {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0;
+  font: 500 13px/1.65 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.uf-bars > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2em 1fr 9em;
+  gap: 8px;
+  text-align: right;
+}
+.uf-track {
+  background: #19354c;
+  border-radius: 4px;
+}
+.uf-track > div {
+  height: 8px;
+  border-radius: 4px;
+}
+.uf-lab .parameter label {
+  min-width: 0;
+}
+.uf-lab .row select {
+  max-width: 58%;
+}
+@container (max-width:550px) {
+  .uf-lab .ad-scroll table {
+    font-size: 12px;
+    border-spacing: 2px;
+  }
+  .uf-lab .ad-scroll :is(th, td) {
+    white-space: normal;
+    overflow-wrap: normal;
+    padding: 6px 4px;
+  }
+  .uf-bars {
+    font-size: 12px;
+  }
+}

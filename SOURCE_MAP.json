@@ -1,0 +1,1633 @@
+{
+  "filename": "power_system_analysis_john_grainger_1st(1).pdf",
+  "book": "J. J. Grainger & W. D. Stevenson Jr., Power System Analysis, McGraw-Hill, 1994",
+  "pdfPages": 815,
+  "contentsPDF": [13, 14, 15, 16, 17],
+  "contentsPrinted": "xi–xv",
+  "pageRule": "1-based PDF. Add 22 to the printed page plus one for each blank PDF sheet before the chapter (192, 216, 262, 308). TOC records use inferred page numbers except where reviewed.",
+  "reviewedTables": [
+    {
+      "name": "16.1",
+      "printedPage": 703,
+      "pdfPage": 729,
+      "verification": "visual"
+    },
+    {
+      "name": "16.2",
+      "printedPage": 730,
+      "pdfPage": 756,
+      "verification": "visual"
+    },
+    {
+      "name": "16.3",
+      "printedPage": 730,
+      "pdfPage": 756,
+      "verification": "visual"
+    },
+    {
+      "name": "16.4",
+      "printedPage": 733,
+      "pdfPage": 759,
+      "verification": "visual"
+    },
+    {
+      "name": "16.5",
+      "printedPage": 733,
+      "pdfPage": 759,
+      "verification": "visual"
+    },
+    {
+      "name": "16.6",
+      "printedPage": 739,
+      "pdfPage": 765,
+      "verification": "visual"
+    },
+    {
+      "name": "16.7",
+      "printedPage": 743,
+      "pdfPage": 769,
+      "verification": "visual"
+    },
+    {
+      "name": "15.1",
+      "printedPage": 652,
+      "pdfPage": 678,
+      "verification": "visual"
+    },
+    {
+      "name": "15.2",
+      "printedPage": 657,
+      "pdfPage": 683,
+      "verification": "visual"
+    },
+    {
+      "name": "15.3",
+      "printedPage": 659,
+      "pdfPage": 685,
+      "verification": "visual"
+    },
+    {
+      "name": "15.4",
+      "printedPage": 681,
+      "pdfPage": 707,
+      "verification": "visual"
+    },
+    {
+      "name": "15.5",
+      "printedPage": 682,
+      "pdfPage": 708,
+      "verification": "visual"
+    },
+    {
+      "name": "14.1",
+      "printedPage": 607,
+      "pdfPage": 633,
+      "verification": "visual"
+    },
+    {
+      "name": "14.2",
+      "printedPage": 617,
+      "pdfPage": 643,
+      "verification": "visual"
+    },
+    {
+      "name": "14.3",
+      "printedPage": 618,
+      "pdfPage": 644,
+      "verification": "visual"
+    },
+    {
+      "name": "14.4",
+      "printedPage": 632,
+      "pdfPage": 658,
+      "verification": "visual"
+    },
+    {
+      "name": "14.5",
+      "printedPage": 633,
+      "pdfPage": 659,
+      "verification": "visual"
+    },
+    {
+      "name": "13.1",
+      "printedPage": 538,
+      "pdfPage": 564,
+      "verification": "visual"
+    },
+    {
+      "name": "13.2",
+      "printedPage": 548,
+      "pdfPage": 574,
+      "verification": "visual"
+    },
+    {
+      "name": "13.3",
+      "printedPage": 549,
+      "pdfPage": 575,
+      "verification": "visual"
+    },
+    {
+      "name": "13.4",
+      "printedPage": 552,
+      "pdfPage": 578,
+      "verification": "visual"
+    },
+    {
+      "name": "13.5",
+      "printedPage": 580,
+      "pdfPage": 606,
+      "verification": "visual"
+    },
+    {
+      "name": "13.6",
+      "printedPage": 580,
+      "pdfPage": 606,
+      "verification": "visual"
+    },
+    {
+      "name": "13.7",
+      "printedPage": 590,
+      "pdfPage": 616,
+      "verification": "visual"
+    },
+    {
+      "name": "12.1",
+      "printedPage": 526,
+      "pdfPage": 552,
+      "verification": "visual"
+    },
+    {
+      "name": "9.1",
+      "printedPage": 334,
+      "pdfPage": 360,
+      "verification": "visual"
+    },
+    {
+      "name": "9.2",
+      "printedPage": 337,
+      "pdfPage": 363,
+      "verification": "visual"
+    },
+    {
+      "name": "9.3",
+      "printedPage": 338,
+      "pdfPage": 364,
+      "verification": "visual"
+    },
+    {
+      "name": "9.4",
+      "printedPage": 338,
+      "pdfPage": 364,
+      "verification": "visual"
+    },
+    {
+      "name": "9.5",
+      "printedPage": 374,
+      "pdfPage": 400,
+      "verification": "visual"
+    },
+    {
+      "name": "8.1",
+      "printedPage": 299,
+      "pdfPage": 325,
+      "verification": "visual"
+    },
+    {
+      "name": "8.2",
+      "printedPage": 322,
+      "pdfPage": 348,
+      "verification": "visual"
+    },
+    {
+      "name": "A.3",
+      "printedPage": 750,
+      "pdfPage": 776,
+      "verification": "visual"
+    },
+    {
+      "name": "A.4",
+      "printedPage": 751,
+      "pdfPage": 777,
+      "verification": "visual"
+    }
+  ],
+  "chapters": [
+    {
+      "chapter": "1",
+      "section": "1",
+      "title": "Basic Concepts",
+      "printedPage": 1,
+      "pdfPage": 23,
+      "verification": "visual",
+      "sections": [
+        {
+          "section": "1.1",
+          "title": "Introduction",
+          "printedPage": 1,
+          "pdfPage": 23,
+          "verification": "visual"
+        },
+        {
+          "section": "1.2",
+          "title": "Single-Subscript Notation",
+          "printedPage": 3,
+          "pdfPage": 25,
+          "verification": "visual"
+        },
+        {
+          "section": "1.3",
+          "title": "Double-Subscript Notation",
+          "printedPage": 4,
+          "pdfPage": 26,
+          "verification": "visual"
+        },
+        {
+          "section": "1.4",
+          "title": "Power in Single-Phase AC Circuits",
+          "printedPage": 5,
+          "pdfPage": 27,
+          "verification": "visual"
+        },
+        {
+          "section": "1.5",
+          "title": "Complex Power",
+          "printedPage": 10,
+          "pdfPage": 32,
+          "verification": "visual"
+        },
+        {
+          "section": "1.6",
+          "title": "The Power Triangle",
+          "printedPage": 10,
+          "pdfPage": 32,
+          "verification": "visual"
+        },
+        {
+          "section": "1.7",
+          "title": "Direction of Power Flow",
+          "printedPage": 11,
+          "pdfPage": 33,
+          "verification": "visual"
+        },
+        {
+          "section": "1.8",
+          "title": "Voltage and Current in Balanced Three-Phase Circuits",
+          "printedPage": 14,
+          "pdfPage": 36,
+          "verification": "visual"
+        },
+        {
+          "section": "1.9",
+          "title": "Power in Balanced Three-Phase Circuits",
+          "printedPage": 24,
+          "pdfPage": 46,
+          "verification": "visual"
+        },
+        {
+          "section": "1.10",
+          "title": "Per-Unit Quantities",
+          "printedPage": 25,
+          "pdfPage": 47,
+          "verification": "visual"
+        },
+        {
+          "section": "1.11",
+          "title": "Changing the Base of Per-Unit Quantities",
+          "printedPage": 29,
+          "pdfPage": 51,
+          "verification": "visual"
+        },
+        {
+          "section": "1.12",
+          "title": "Node Equations",
+          "printedPage": 30,
+          "pdfPage": 52,
+          "verification": "visual"
+        },
+        {
+          "section": "1.13",
+          "title": "The Single-Line or One-Line Diagram",
+          "printedPage": 34,
+          "pdfPage": 56,
+          "verification": "visual"
+        },
+        {
+          "section": "1.14",
+          "title": "Impedance and Reactance Diagrams",
+          "printedPage": 36,
+          "pdfPage": 58,
+          "verification": "visual"
+        },
+        {
+          "section": "1.15",
+          "title": "Summary",
+          "printedPage": 37,
+          "pdfPage": 59,
+          "verification": "visual"
+        },
+        {
+          "section": "1.problems",
+          "title": "Problems",
+          "printedPage": 37,
+          "pdfPage": 59,
+          "verification": "visual"
+        }
+      ]
+    },
+    {
+      "chapter": "2",
+      "section": "2",
+      "title": "Transformers",
+      "printedPage": 41,
+      "pdfPage": 63,
+      "verification": "visual",
+      "sections": [
+        {
+          "section": "2.1",
+          "title": "The Ideal Transformer",
+          "printedPage": 41,
+          "pdfPage": 63,
+          "verification": "visual"
+        },
+        {
+          "section": "2.2",
+          "title": "Magnetically Coupled Coils",
+          "printedPage": 46,
+          "pdfPage": 68,
+          "verification": "visual"
+        },
+        {
+          "section": "2.3",
+          "title": "The Equivalent Circuit of a Single-Phase Transformer",
+          "printedPage": 51,
+          "pdfPage": 73,
+          "verification": "visual"
+        },
+        {
+          "section": "2.4",
+          "title": "Per-Unit Impedances in Single-Phase Transformer Circuits",
+          "printedPage": 56,
+          "pdfPage": 78,
+          "verification": "visual"
+        },
+        {
+          "section": "2.5",
+          "title": "Three-Phase Transformers",
+          "printedPage": 59,
+          "pdfPage": 81,
+          "verification": "visual"
+        },
+        {
+          "section": "2.6",
+          "title": "Three-Phase Transformers: Phase Shift and Equivalent Circuits",
+          "printedPage": 64,
+          "pdfPage": 86,
+          "verification": "visual"
+        },
+        {
+          "section": "2.7",
+          "title": "The Autotransformer",
+          "printedPage": 71,
+          "pdfPage": 93,
+          "verification": "visual"
+        },
+        {
+          "section": "2.8",
+          "title": "Per-Unit Impedances of Three-Winding Transformers",
+          "printedPage": 72,
+          "pdfPage": 94,
+          "verification": "visual"
+        },
+        {
+          "section": "2.9",
+          "title": "Tap-Changing and Regulating Transformers",
+          "printedPage": 76,
+          "pdfPage": 98,
+          "verification": "visual"
+        },
+        {
+          "section": "2.10",
+          "title": "The Advantages of Per-Unit Computations",
+          "printedPage": 80,
+          "pdfPage": 102,
+          "verification": "visual"
+        },
+        {
+          "section": "2.11",
+          "title": "Summary",
+          "printedPage": 82,
+          "pdfPage": 104,
+          "verification": "visual"
+        },
+        {
+          "section": "2.problems",
+          "title": "Problems",
+          "printedPage": 82,
+          "pdfPage": 104,
+          "verification": "visual"
+        }
+      ]
+    },
+    {
+      "chapter": "3",
+      "section": "3",
+      "title": "The Synchronous Machine",
+      "printedPage": 87,
+      "pdfPage": 109,
+      "verification": "visual",
+      "sections": [
+        {
+          "section": "3.1",
+          "title": "Description of the Synchronous Machine",
+          "printedPage": 88,
+          "pdfPage": 110,
+          "verification": "visual"
+        },
+        {
+          "section": "3.2",
+          "title": "Three-Phase Generation",
+          "printedPage": 91,
+          "pdfPage": 113,
+          "verification": "visual"
+        },
+        {
+          "section": "3.3",
+          "title": "Synchronous Reactance and Equivalent Circuits",
+          "printedPage": 100,
+          "pdfPage": 122,
+          "verification": "visual"
+        },
+        {
+          "section": "3.4",
+          "title": "Real and Reactive Power Control",
+          "printedPage": 105,
+          "pdfPage": 127,
+          "verification": "visual"
+        },
+        {
+          "section": "3.5",
+          "title": "Loading Capability Diagram",
+          "printedPage": 110,
+          "pdfPage": 132,
+          "verification": "visual"
+        },
+        {
+          "section": "3.6",
+          "title": "The Two-Axis Machine Model",
+          "printedPage": 117,
+          "pdfPage": 139,
+          "verification": "visual"
+        },
+        {
+          "section": "3.7",
+          "title": "Voltage Equations: Salient-Pole Machine",
+          "printedPage": 123,
+          "pdfPage": 145,
+          "verification": "visual"
+        },
+        {
+          "section": "3.8",
+          "title": "Transient and Subtransient Effects",
+          "printedPage": 127,
+          "pdfPage": 149,
+          "verification": "visual"
+        },
+        {
+          "section": "3.9",
+          "title": "Short-Circuit Currents",
+          "printedPage": 132,
+          "pdfPage": 154,
+          "verification": "visual"
+        },
+        {
+          "section": "3.10",
+          "title": "Summary",
+          "printedPage": 136,
+          "pdfPage": 158,
+          "verification": "visual"
+        },
+        {
+          "section": "3.problems",
+          "title": "Problems",
+          "printedPage": 136,
+          "pdfPage": 158,
+          "verification": "visual"
+        }
+      ]
+    },
+    {
+      "chapter": "4",
+      "section": "4",
+      "title": "Series Impedance of Transmission Lines",
+      "printedPage": 141,
+      "pdfPage": 163,
+      "verification": "visual",
+      "sections": [
+        {
+          "section": "4.1",
+          "title": "Types of Conductors",
+          "printedPage": 142,
+          "pdfPage": 164,
+          "verification": "visual"
+        },
+        {
+          "section": "4.2",
+          "title": "Resistance",
+          "printedPage": 143,
+          "pdfPage": 165,
+          "verification": "visual"
+        },
+        {
+          "section": "4.3",
+          "title": "Tabulated Resistance Values",
+          "printedPage": 146,
+          "pdfPage": 168,
+          "verification": "visual"
+        },
+        {
+          "section": "4.4",
+          "title": "Inductance of a Conductor Due to Internal Flux",
+          "printedPage": 146,
+          "pdfPage": 168,
+          "verification": "visual"
+        },
+        {
+          "section": "4.5",
+          "title": "Flux Linkages between Two Points External to an Isolated Conductor",
+          "printedPage": 149,
+          "pdfPage": 171,
+          "verification": "visual"
+        },
+        {
+          "section": "4.6",
+          "title": "Inductance of a Single-Phase Two-Wire Line",
+          "printedPage": 151,
+          "pdfPage": 173,
+          "verification": "visual"
+        },
+        {
+          "section": "4.7",
+          "title": "Flux Linkages of One Conductor in a Group",
+          "printedPage": 153,
+          "pdfPage": 175,
+          "verification": "visual"
+        },
+        {
+          "section": "4.8",
+          "title": "Inductance of Composite-Conductor Lines",
+          "printedPage": 155,
+          "pdfPage": 177,
+          "verification": "visual"
+        },
+        {
+          "section": "4.9",
+          "title": "The Use of Tables",
+          "printedPage": 159,
+          "pdfPage": 181,
+          "verification": "visual"
+        },
+        {
+          "section": "4.10",
+          "title": "Inductance of Three-Phase Lines with Equilateral Spacing",
+          "printedPage": 161,
+          "pdfPage": 183,
+          "verification": "visual"
+        },
+        {
+          "section": "4.11",
+          "title": "Inductance of Three-Phase Lines with Unsymmetrical Spacing",
+          "printedPage": 161,
+          "pdfPage": 183,
+          "verification": "visual"
+        },
+        {
+          "section": "4.12",
+          "title": "Inductance Calculations for Bundled Conductors",
+          "printedPage": 164,
+          "pdfPage": 186,
+          "verification": "visual"
+        },
+        {
+          "section": "4.13",
+          "title": "Summary",
+          "printedPage": 166,
+          "pdfPage": 188,
+          "verification": "visual"
+        },
+        {
+          "section": "4.problems",
+          "title": "Problems",
+          "printedPage": 167,
+          "pdfPage": 189,
+          "verification": "visual"
+        }
+      ]
+    },
+    {
+      "chapter": "5",
+      "section": "5",
+      "title": "Capacitance of Transmission Lines",
+      "printedPage": 170,
+      "pdfPage": 193,
+      "verification": "visual",
+      "sections": [
+        {
+          "section": "5.1",
+          "title": "Electric Field of a Long, Straight Conductor",
+          "printedPage": 171,
+          "pdfPage": 194,
+          "verification": "visual"
+        },
+        {
+          "section": "5.2",
+          "title": "The Potential Difference between Two Points Due to a Charge",
+          "printedPage": 172,
+          "pdfPage": 195,
+          "verification": "visual"
+        },
+        {
+          "section": "5.3",
+          "title": "Capacitance of a Two-Wire Line",
+          "printedPage": 173,
+          "pdfPage": 196,
+          "verification": "visual"
+        },
+        {
+          "section": "5.4",
+          "title": "Capacitance of a Three-Phase Line with Equilateral Spacing",
+          "printedPage": 177,
+          "pdfPage": 200,
+          "verification": "visual"
+        },
+        {
+          "section": "5.5",
+          "title": "Capacitance of a Three-Phase Line with Unsymmetrical Spacing",
+          "printedPage": 180,
+          "pdfPage": 203,
+          "verification": "visual"
+        },
+        {
+          "section": "5.6",
+          "title": "Effect of Earth on the Capacitance of Three-Phase Transmission Lines",
+          "printedPage": 183,
+          "pdfPage": 206,
+          "verification": "visual"
+        },
+        {
+          "section": "5.7",
+          "title": "Capacitance Calculations for Bundled Conductors",
+          "printedPage": 186,
+          "pdfPage": 209,
+          "verification": "visual"
+        },
+        {
+          "section": "5.8",
+          "title": "Parallel-Circuit Three-Phase Lines",
+          "printedPage": 188,
+          "pdfPage": 211,
+          "verification": "visual"
+        },
+        {
+          "section": "5.9",
+          "title": "Summary",
+          "printedPage": 190,
+          "pdfPage": 213,
+          "verification": "visual"
+        },
+        {
+          "section": "5.problems",
+          "title": "Problems",
+          "printedPage": 191,
+          "pdfPage": 214,
+          "verification": "visual"
+        }
+      ]
+    },
+    {
+      "chapter": "6",
+      "section": "6",
+      "title": "Current and Voltage Relations on a Transmission Line",
+      "printedPage": 193,
+      "pdfPage": 217,
+      "verification": "visual",
+      "sections": [
+        {
+          "section": "6.1",
+          "title": "Representation of Lines",
+          "printedPage": 195,
+          "pdfPage": 219,
+          "verification": "visual"
+        },
+        {
+          "section": "6.2",
+          "title": "The Short Transmission Line",
+          "printedPage": 196,
+          "pdfPage": 220,
+          "verification": "visual"
+        },
+        {
+          "section": "6.3",
+          "title": "The Medium-Length Line",
+          "printedPage": 200,
+          "pdfPage": 224,
+          "verification": "visual"
+        },
+        {
+          "section": "6.4",
+          "title": "The Long Transmission Line: Solution of the Differential Equations",
+          "printedPage": 202,
+          "pdfPage": 226,
+          "verification": "visual"
+        },
+        {
+          "section": "6.5",
+          "title": "The Long Transmission Line: Interpretation of the Equations",
+          "printedPage": 205,
+          "pdfPage": 229,
+          "verification": "visual"
+        },
+        {
+          "section": "6.6",
+          "title": "The Long Transmission Line: Hyperbolic Form of the Equations",
+          "printedPage": 207,
+          "pdfPage": 231,
+          "verification": "visual"
+        },
+        {
+          "section": "6.7",
+          "title": "The Equivalent Circuit of a Long Line",
+          "printedPage": 212,
+          "pdfPage": 236,
+          "verification": "visual"
+        },
+        {
+          "section": "6.8",
+          "title": "Power Flow through a Transmission Line",
+          "printedPage": 215,
+          "pdfPage": 239,
+          "verification": "visual"
+        },
+        {
+          "section": "6.9",
+          "title": "Reactive Compensation of Transmission Lines",
+          "printedPage": 218,
+          "pdfPage": 242,
+          "verification": "visual"
+        },
+        {
+          "section": "6.10",
+          "title": "Transmission-Line Transients",
+          "printedPage": 221,
+          "pdfPage": 245,
+          "verification": "visual"
+        },
+        {
+          "section": "6.11",
+          "title": "Transient Analysis: Traveling Waves",
+          "printedPage": 222,
+          "pdfPage": 246,
+          "verification": "visual"
+        },
+        {
+          "section": "6.12",
+          "title": "Transient Analysis: Reflections",
+          "printedPage": 226,
+          "pdfPage": 250,
+          "verification": "visual"
+        },
+        {
+          "section": "6.13",
+          "title": "Direct-Current Transmission",
+          "printedPage": 231,
+          "pdfPage": 255,
+          "verification": "visual"
+        },
+        {
+          "section": "6.14",
+          "title": "Summary",
+          "printedPage": 233,
+          "pdfPage": 257,
+          "verification": "visual"
+        },
+        {
+          "section": "6.problems",
+          "title": "Problems",
+          "printedPage": 233,
+          "pdfPage": 257,
+          "verification": "visual"
+        }
+      ]
+    },
+    {
+      "chapter": "7",
+      "section": "7",
+      "title": "The Admittance Model and Network Calculations",
+      "printedPage": 238,
+      "pdfPage": 263,
+      "verification": "visual",
+      "sections": [
+        {
+          "section": "7.1",
+          "title": "Branch and Node Admittances",
+          "printedPage": 239,
+          "pdfPage": 264,
+          "verification": "visual"
+        },
+        {
+          "section": "7.2",
+          "title": "Mutually Coupled Branches in Ybus",
+          "printedPage": 245,
+          "pdfPage": 270,
+          "verification": "visual"
+        },
+        {
+          "section": "7.3",
+          "title": "An Equivalent Admittance Network",
+          "printedPage": 251,
+          "pdfPage": 276,
+          "verification": "visual"
+        },
+        {
+          "section": "7.4",
+          "title": "Modification of Ybus",
+          "printedPage": 255,
+          "pdfPage": 280,
+          "verification": "visual"
+        },
+        {
+          "section": "7.5",
+          "title": "The Network Incidence Matrix and Ybus",
+          "printedPage": 257,
+          "pdfPage": 282,
+          "verification": "visual"
+        },
+        {
+          "section": "7.6",
+          "title": "The Method of Successive Elimination",
+          "printedPage": 263,
+          "pdfPage": 288,
+          "verification": "visual"
+        },
+        {
+          "section": "7.7",
+          "title": "Node Elimination (Kron Reduction)",
+          "printedPage": 271,
+          "pdfPage": 296,
+          "verification": "visual"
+        },
+        {
+          "section": "7.8",
+          "title": "Triangular Factorization",
+          "printedPage": 274,
+          "pdfPage": 299,
+          "verification": "visual"
+        },
+        {
+          "section": "7.9",
+          "title": "Sparsity and Near-Optimal Ordering",
+          "printedPage": 279,
+          "pdfPage": 304,
+          "verification": "visual"
+        },
+        {
+          "section": "7.10",
+          "title": "Summary",
+          "printedPage": 280,
+          "pdfPage": 305,
+          "verification": "visual"
+        },
+        {
+          "section": "7.problems",
+          "title": "Problems",
+          "printedPage": 280,
+          "pdfPage": 305,
+          "verification": "visual"
+        }
+      ]
+    },
+    {
+      "chapter": "8",
+      "section": "8",
+      "title": "The Impedance Model and Network Calculations",
+      "printedPage": 283,
+      "pdfPage": 309,
+      "verification": "visual",
+      "sections": [
+        {
+          "section": "8.1",
+          "title": "The Bus Admittance and Impedance Matrices",
+          "printedPage": 284,
+          "pdfPage": 310,
+          "verification": "visual"
+        },
+        {
+          "section": "8.2",
+          "title": "Thévenin’s Theorem and Zbus",
+          "printedPage": 287,
+          "pdfPage": 313,
+          "verification": "visual"
+        },
+        {
+          "section": "8.3",
+          "title": "Modification of an Existing Zbus",
+          "printedPage": 294,
+          "pdfPage": 320,
+          "verification": "visual"
+        },
+        {
+          "section": "8.4",
+          "title": "Direct Determination of Zbus",
+          "printedPage": 301,
+          "pdfPage": 327,
+          "verification": "visual"
+        },
+        {
+          "section": "8.5",
+          "title": "Calculation of Zbus Elements from Ybus",
+          "printedPage": 306,
+          "pdfPage": 332,
+          "verification": "visual"
+        },
+        {
+          "section": "8.6",
+          "title": "Power Invariant Transformations",
+          "printedPage": 310,
+          "pdfPage": 336,
+          "verification": "visual"
+        },
+        {
+          "section": "8.7",
+          "title": "Mutually Coupled Branches in Zbus",
+          "printedPage": 316,
+          "pdfPage": 342,
+          "verification": "visual"
+        },
+        {
+          "section": "8.8",
+          "title": "Summary",
+          "printedPage": 324,
+          "pdfPage": 350,
+          "verification": "visual"
+        },
+        {
+          "section": "8.problems",
+          "title": "Problems",
+          "printedPage": 324,
+          "pdfPage": 350,
+          "verification": "visual"
+        }
+      ]
+    },
+    {
+      "chapter": "9",
+      "section": "9",
+      "title": "Power-Flow Solutions",
+      "printedPage": 329,
+      "pdfPage": 355,
+      "verification": "visual",
+      "sections": [
+        {
+          "section": "9.1",
+          "title": "The Power-Flow Problem",
+          "printedPage": 329,
+          "pdfPage": 355,
+          "verification": "visual"
+        },
+        {
+          "section": "9.2",
+          "title": "The Gauss-Seidel Method",
+          "printedPage": 335,
+          "pdfPage": 361,
+          "verification": "visual"
+        },
+        {
+          "section": "9.3",
+          "title": "The Newton-Raphson Method",
+          "printedPage": 342,
+          "pdfPage": 368,
+          "verification": "visual"
+        },
+        {
+          "section": "9.4",
+          "title": "The Newton-Raphson Power-Flow Solution",
+          "printedPage": 347,
+          "pdfPage": 373,
+          "verification": "visual"
+        },
+        {
+          "section": "9.5",
+          "title": "Power-Flow Studies in System Design and Operation",
+          "printedPage": 356,
+          "pdfPage": 382,
+          "verification": "visual"
+        },
+        {
+          "section": "9.6",
+          "title": "Regulating Transformers",
+          "printedPage": 361,
+          "pdfPage": 387,
+          "verification": "visual"
+        },
+        {
+          "section": "9.7",
+          "title": "The Decoupled Power-Flow Method",
+          "printedPage": 368,
+          "pdfPage": 394,
+          "verification": "visual"
+        },
+        {
+          "section": "9.8",
+          "title": "Summary",
+          "printedPage": 374,
+          "pdfPage": 400,
+          "verification": "visual"
+        },
+        {
+          "section": "9.problems",
+          "title": "Problems",
+          "printedPage": 376,
+          "pdfPage": 402,
+          "verification": "visual"
+        }
+      ]
+    },
+    {
+      "chapter": "10",
+      "section": "10",
+      "title": "Symmetrical Faults",
+      "printedPage": 380,
+      "pdfPage": 406,
+      "verification": "visual",
+      "sections": [
+        {
+          "section": "10.1",
+          "title": "Transients in RL Series Circuits",
+          "printedPage": 381,
+          "pdfPage": 407,
+          "verification": "visual"
+        },
+        {
+          "section": "10.2",
+          "title": "Internal Voltages of Loaded Machines under Fault Conditions",
+          "printedPage": 383,
+          "pdfPage": 409,
+          "verification": "visual"
+        },
+        {
+          "section": "10.3",
+          "title": "Fault Calculations Using Zbus",
+          "printedPage": 390,
+          "pdfPage": 416,
+          "verification": "visual"
+        },
+        {
+          "section": "10.4",
+          "title": "Fault Calculations Using Zbus Equivalent Circuits",
+          "printedPage": 395,
+          "pdfPage": 421,
+          "verification": "visual"
+        },
+        {
+          "section": "10.5",
+          "title": "The Selection of Circuit Breakers",
+          "printedPage": 402,
+          "pdfPage": 428,
+          "verification": "visual"
+        },
+        {
+          "section": "10.6",
+          "title": "Summary",
+          "printedPage": 411,
+          "pdfPage": 437,
+          "verification": "visual"
+        },
+        {
+          "section": "10.problems",
+          "title": "Problems",
+          "printedPage": 412,
+          "pdfPage": 438,
+          "verification": "visual"
+        }
+      ]
+    },
+    {
+      "chapter": "11",
+      "section": "11",
+      "title": "Symmetrical Components and Sequence Networks",
+      "printedPage": 416,
+      "pdfPage": 442,
+      "verification": "visual",
+      "sections": [
+        {
+          "section": "11.1",
+          "title": "Synthesis of Unsymmetrical Phasors from Their Symmetrical Components",
+          "printedPage": 417,
+          "pdfPage": 443,
+          "verification": "visual"
+        },
+        {
+          "section": "11.2",
+          "title": "The Symmetrical Components of Unsymmetrical Phasors",
+          "printedPage": 418,
+          "pdfPage": 444,
+          "verification": "visual"
+        },
+        {
+          "section": "11.3",
+          "title": "Symmetrical Y and Δ Circuits",
+          "printedPage": 422,
+          "pdfPage": 448,
+          "verification": "visual"
+        },
+        {
+          "section": "11.4",
+          "title": "Power in Terms of Symmetrical Components",
+          "printedPage": 427,
+          "pdfPage": 453,
+          "verification": "visual"
+        },
+        {
+          "section": "11.5",
+          "title": "Sequence Circuits of Y and Δ Impedances",
+          "printedPage": 429,
+          "pdfPage": 455,
+          "verification": "visual"
+        },
+        {
+          "section": "11.6",
+          "title": "Sequence Circuits of a Symmetrical Transmission Line",
+          "printedPage": 435,
+          "pdfPage": 461,
+          "verification": "visual"
+        },
+        {
+          "section": "11.7",
+          "title": "Sequence Circuits of the Synchronous Machine",
+          "printedPage": 442,
+          "pdfPage": 468,
+          "verification": "visual"
+        },
+        {
+          "section": "11.8",
+          "title": "Sequence Circuits of Y-Δ Transformers",
+          "printedPage": 449,
+          "pdfPage": 475,
+          "verification": "visual"
+        },
+        {
+          "section": "11.9",
+          "title": "Unsymmetrical Series Impedances",
+          "printedPage": 459,
+          "pdfPage": 485,
+          "verification": "visual"
+        },
+        {
+          "section": "11.10",
+          "title": "Sequence Networks",
+          "printedPage": 461,
+          "pdfPage": 487,
+          "verification": "visual"
+        },
+        {
+          "section": "11.11",
+          "title": "Summary",
+          "printedPage": 467,
+          "pdfPage": 493,
+          "verification": "visual"
+        },
+        {
+          "section": "11.problems",
+          "title": "Problems",
+          "printedPage": 467,
+          "pdfPage": 493,
+          "verification": "visual"
+        }
+      ]
+    },
+    {
+      "chapter": "12",
+      "section": "12",
+      "title": "Unsymmetrical Faults",
+      "printedPage": 470,
+      "pdfPage": 496,
+      "verification": "visual",
+      "sections": [
+        {
+          "section": "12.1",
+          "title": "Unsymmetrical Faults on Power Systems",
+          "printedPage": 470,
+          "pdfPage": 496,
+          "verification": "visual"
+        },
+        {
+          "section": "12.2",
+          "title": "Single Line-to-Ground Faults",
+          "printedPage": 482,
+          "pdfPage": 508,
+          "verification": "visual"
+        },
+        {
+          "section": "12.3",
+          "title": "Line-to-Line Faults",
+          "printedPage": 488,
+          "pdfPage": 514,
+          "verification": "visual"
+        },
+        {
+          "section": "12.4",
+          "title": "Double Line-to-Ground Faults",
+          "printedPage": 494,
+          "pdfPage": 520,
+          "verification": "visual"
+        },
+        {
+          "section": "12.5",
+          "title": "Demonstration Problems",
+          "printedPage": 500,
+          "pdfPage": 526,
+          "verification": "visual"
+        },
+        {
+          "section": "12.6",
+          "title": "Open-Conductor Faults",
+          "printedPage": 512,
+          "pdfPage": 538,
+          "verification": "visual"
+        },
+        {
+          "section": "12.7",
+          "title": "Summary",
+          "printedPage": 523,
+          "pdfPage": 549,
+          "verification": "visual"
+        },
+        {
+          "section": "12.problems",
+          "title": "Problems",
+          "printedPage": 527,
+          "pdfPage": 553,
+          "verification": "visual"
+        }
+      ]
+    },
+    {
+      "chapter": "13",
+      "section": "13",
+      "title": "Economic Operation of Power Systems",
+      "printedPage": 531,
+      "pdfPage": 557,
+      "verification": "visual",
+      "sections": [
+        {
+          "section": "13.1",
+          "title": "Distribution of Load between Units within a Plant",
+          "printedPage": 532,
+          "pdfPage": 558,
+          "verification": "visual"
+        },
+        {
+          "section": "13.2",
+          "title": "Distribution of Load between Plants",
+          "printedPage": 540,
+          "pdfPage": 566,
+          "verification": "visual"
+        },
+        {
+          "section": "13.3",
+          "title": "The Transmission-Loss Equation",
+          "printedPage": 543,
+          "pdfPage": 569,
+          "verification": "visual"
+        },
+        {
+          "section": "13.4",
+          "title": "An Interpretation of Transformation C",
+          "printedPage": 552,
+          "pdfPage": 578,
+          "verification": "visual"
+        },
+        {
+          "section": "13.5",
+          "title": "Classical Economic Dispatch with Losses",
+          "printedPage": 555,
+          "pdfPage": 581,
+          "verification": "visual"
+        },
+        {
+          "section": "13.6",
+          "title": "Automatic Generation Control",
+          "printedPage": 562,
+          "pdfPage": 588,
+          "verification": "visual"
+        },
+        {
+          "section": "13.7",
+          "title": "Unit Commitment",
+          "printedPage": 572,
+          "pdfPage": 598,
+          "verification": "visual"
+        },
+        {
+          "section": "13.8",
+          "title": "Solving the Unit Commitment Problem",
+          "printedPage": 578,
+          "pdfPage": 604,
+          "verification": "visual"
+        },
+        {
+          "section": "13.9",
+          "title": "Summary",
+          "printedPage": 586,
+          "pdfPage": 612,
+          "verification": "visual"
+        },
+        {
+          "section": "13.problems",
+          "title": "Problems",
+          "printedPage": 587,
+          "pdfPage": 613,
+          "verification": "visual"
+        }
+      ]
+    },
+    {
+      "chapter": "14",
+      "section": "14",
+      "title": "Zbus Methods in Contingency Analysis",
+      "printedPage": 591,
+      "pdfPage": 617,
+      "verification": "visual",
+      "sections": [
+        {
+          "section": "14.1",
+          "title": "Adding and Removing Multiple Lines",
+          "printedPage": 592,
+          "pdfPage": 618,
+          "verification": "visual"
+        },
+        {
+          "section": "14.2",
+          "title": "Piecewise Solution of Interconnected Systems",
+          "printedPage": 601,
+          "pdfPage": 627,
+          "verification": "visual"
+        },
+        {
+          "section": "14.3",
+          "title": "Analysis of Single Contingencies",
+          "printedPage": 611,
+          "pdfPage": 637,
+          "verification": "visual"
+        },
+        {
+          "section": "14.4",
+          "title": "Analysis of Multiple Contingencies",
+          "printedPage": 620,
+          "pdfPage": 646,
+          "verification": "visual"
+        },
+        {
+          "section": "14.5",
+          "title": "Contingency Analysis by dc Model",
+          "printedPage": 626,
+          "pdfPage": 652,
+          "verification": "visual"
+        },
+        {
+          "section": "14.6",
+          "title": "System Reduction for Contingency and Fault Studies",
+          "printedPage": 628,
+          "pdfPage": 654,
+          "verification": "visual"
+        },
+        {
+          "section": "14.7",
+          "title": "Summary",
+          "printedPage": 636,
+          "pdfPage": 662,
+          "verification": "visual"
+        },
+        {
+          "section": "14.problems",
+          "title": "Problems",
+          "printedPage": 636,
+          "pdfPage": 662,
+          "verification": "visual"
+        }
+      ]
+    },
+    {
+      "chapter": "15",
+      "section": "15",
+      "title": "State Estimation of Power Systems",
+      "printedPage": 641,
+      "pdfPage": 667,
+      "verification": "visual",
+      "sections": [
+        {
+          "section": "15.1",
+          "title": "The Method of Least Squares",
+          "printedPage": 642,
+          "pdfPage": 668,
+          "verification": "visual"
+        },
+        {
+          "section": "15.2",
+          "title": "Statistics, Errors, and Estimates",
+          "printedPage": 650,
+          "pdfPage": 676,
+          "verification": "visual"
+        },
+        {
+          "section": "15.3",
+          "title": "Test for Bad Data",
+          "printedPage": 655,
+          "pdfPage": 681,
+          "verification": "visual"
+        },
+        {
+          "section": "15.4",
+          "title": "Power System State Estimation",
+          "printedPage": 664,
+          "pdfPage": 690,
+          "verification": "visual"
+        },
+        {
+          "section": "15.5",
+          "title": "The Structure and Formation of Hₓ",
+          "printedPage": 677,
+          "pdfPage": 703,
+          "verification": "visual"
+        },
+        {
+          "section": "15.6",
+          "title": "Summary",
+          "printedPage": 687,
+          "pdfPage": 713,
+          "verification": "visual"
+        },
+        {
+          "section": "15.problems",
+          "title": "Problems",
+          "printedPage": 688,
+          "pdfPage": 714,
+          "verification": "visual"
+        }
+      ]
+    },
+    {
+      "chapter": "16",
+      "section": "16",
+      "title": "Power System Stability",
+      "printedPage": 695,
+      "pdfPage": 721,
+      "verification": "visual",
+      "sections": [
+        {
+          "section": "16.1",
+          "title": "The Stability Problem",
+          "printedPage": 695,
+          "pdfPage": 721,
+          "verification": "visual"
+        },
+        {
+          "section": "16.2",
+          "title": "Rotor Dynamics and the Swing Equation",
+          "printedPage": 698,
+          "pdfPage": 724,
+          "verification": "visual"
+        },
+        {
+          "section": "16.3",
+          "title": "Further Considerations of the Swing Equation",
+          "printedPage": 702,
+          "pdfPage": 728,
+          "verification": "visual"
+        },
+        {
+          "section": "16.4",
+          "title": "The Power-Angle Equation",
+          "printedPage": 707,
+          "pdfPage": 733,
+          "verification": "visual"
+        },
+        {
+          "section": "16.5",
+          "title": "Synchronizing Power Coefficients",
+          "printedPage": 714,
+          "pdfPage": 740,
+          "verification": "visual"
+        },
+        {
+          "section": "16.6",
+          "title": "Equal-Area Criterion of Stability",
+          "printedPage": 717,
+          "pdfPage": 743,
+          "verification": "visual"
+        },
+        {
+          "section": "16.7",
+          "title": "Further Applications of the Equal-Area Criterion",
+          "printedPage": 724,
+          "pdfPage": 750,
+          "verification": "visual"
+        },
+        {
+          "section": "16.8",
+          "title": "Multimachine Stability Studies: Classical Representation",
+          "printedPage": 727,
+          "pdfPage": 753,
+          "verification": "visual"
+        },
+        {
+          "section": "16.9",
+          "title": "Step-by-Step Solution of the Swing Curve",
+          "printedPage": 734,
+          "pdfPage": 760,
+          "verification": "visual"
+        },
+        {
+          "section": "16.10",
+          "title": "Computer Programs for Transient Stability Studies",
+          "printedPage": 741,
+          "pdfPage": 767,
+          "verification": "visual"
+        },
+        {
+          "section": "16.11",
+          "title": "Factors Affecting Transient Stability",
+          "printedPage": 743,
+          "pdfPage": 769,
+          "verification": "visual"
+        },
+        {
+          "section": "16.12",
+          "title": "Summary",
+          "printedPage": 745,
+          "pdfPage": 771,
+          "verification": "visual"
+        },
+        {
+          "section": "16.problems",
+          "title": "Problems",
+          "printedPage": 746,
+          "pdfPage": 772,
+          "verification": "visual"
+        }
+      ]
+    },
+    {
+      "chapter": "A",
+      "section": "A",
+      "title": "Appendix A",
+      "printedPage": 748,
+      "pdfPage": 774,
+      "verification": "TOC",
+      "sections": [
+        {
+          "section": "A.1",
+          "title": "Distributed Windings of the Synchronous Machine",
+          "printedPage": 754,
+          "pdfPage": 780,
+          "verification": "TOC"
+        },
+        {
+          "section": "A.2",
+          "title": "P-Transformation of Stator Quantities",
+          "printedPage": 763,
+          "pdfPage": 789,
+          "verification": "TOC"
+        }
+      ]
+    },
+    {
+      "chapter": "B",
+      "section": "B",
+      "title": "Appendix B",
+      "printedPage": 766,
+      "pdfPage": 792,
+      "verification": "visual",
+      "sections": [
+        {
+          "section": "B.1",
+          "title": "Sparsity and Near-Optimal Ordering",
+          "printedPage": 766,
+          "pdfPage": 792,
+          "verification": "visual"
+        },
+        {
+          "section": "B.2",
+          "title": "Sparsity of the Jacobian",
+          "printedPage": 771,
+          "pdfPage": 797,
+          "verification": "TOC"
+        }
+      ]
+    }
+  ],
+  "index": {
+    "printedPage": 777,
+    "pdfPage": 803,
+    "verification": "TOC"
+  }
+}

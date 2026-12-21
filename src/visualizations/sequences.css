@@ -1,0 +1,65 @@
+.reader .sq-lab .terminal b {
+  color: inherit;
+}
+.sq-lab .terminal {
+  container-type: inline-size;
+}
+.sq-lab .diagram {
+  max-height: 215px;
+}
+.sq-lab .ad-tabs .chip {
+  flex: 1 1 auto;
+}
+.sq-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.sq-plot {
+  padding: 12px;
+  border: 1px solid #29465e;
+  border-radius: 12px;
+  background: #0b233a;
+  min-width: 0;
+}
+.sq-plot .diagram {
+  font-size: 10px;
+}
+.sq-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 1.85;
+}
+.sq-plot .ad-heading {
+  letter-spacing: 0;
+}
+@container (max-width:520px) {
+  .sq-pair {
+    grid-template-columns: 1fr;
+  }
+  .sq-plot .diagram {
+    max-height: 166px;
+  }
+  .sq-lab .ad-scroll :is(td, th) {
+    white-space: normal;
+    overflow-wrap: normal;
+    padding: 5px 4px;
+  }
+  .sq-lab .ad-scroll td {
+    text-align: right;
+  }
+  .sq-lab .ad-scroll table {
+    font-size: 12px;
+    border-spacing: 2px;
+  }
+  .sq-key {
+    font-size: 12px;
+  }
+  .sq-plot {
+    padding: 9px;
+  }
+}

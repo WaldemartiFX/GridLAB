@@ -1,0 +1,85 @@
+.reader article:has(.ed-lab) :is(p, li, .callout, .kicker, summary) {
+  overflow-wrap: anywhere;
+}
+.reader .ed-lab .terminal b {
+  color: #83ffdf;
+}
+.ed-lab .terminal {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+.ed-lab .terminal details {
+  border-top: 1px solid #315067;
+  margin-top: 14px;
+  padding: 12px 0 5px;
+}
+.ed-lab .terminal summary {
+  color: #bbdffc;
+  cursor: pointer;
+}
+.ed-lab .ed-buttons {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.ed-lab .ed-buttons button {
+  min-width: 34px;
+}
+.ed-lab .ed-plan {
+  display: grid;
+  grid-template-columns: auto repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  text-align: center;
+  align-items: center;
+  margin-top: 14px;
+  font: 500 14px var(--mono);
+}
+.ed-plan b {
+  color: #afcfea;
+}
+.ed-plan span {
+  background: #15314b;
+  border-radius: 5px;
+  padding: 7px 0;
+  color: #c4ddf3;
+}
+.ed-plan span.on {
+  color: #83ffdf;
+  background: #124245;
+  box-shadow: inset 0 0 0 1px #287571;
+}
+.ed-lab .ed-track {
+  display: flex;
+  height: 13px;
+  border-radius: 4px;
+  background: #1b3850;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.ed-lab .ed-bars {
+  display: grid;
+  gap: 16px;
+  margin: 20px 0;
+}
+.ed-lab .ed-track div + div {
+  border-left: 2px solid #081d32;
+}
+.ed-lab .controlbox label.row {
+  flex-wrap: wrap;
+}
+.ed-lab .ad-inspect {
+  letter-spacing: 0;
+}
+@container (max-width:415px) {
+  .ed-lab .ed-plan {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .ed-lab .ad-inspect {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .ed-lab .ad-step .row {
+    gap: 9px;
+  }
+}
