@@ -552,6 +552,16 @@ small {
 .embedded .terminal .diagram {
   margin: 0 auto;
 }
+@media (min-width: 1101px) and (max-width: 1240px) {
+  #nav { gap: 19px; }
+}
+@media (min-width: 761px) and (max-width: 890px) {
+  #nav { gap: 12px; }
+  #nav a { font-size: 13px; }
+  header .tools { gap: 2px; }
+  header .brand { font-size: 20px; }
+  header .brand svg { width: 30px; }
+}
 @media (max-width: 1100px) {
   nav {
     gap: 18px;
@@ -899,5 +909,112 @@ small {
   }
   .line-data {
     font-size: 12px;
+  }
+}
+
+.lab-stacks {
+  display: grid;
+  gap: 12px;
+}
+.lab-stack {
+  overflow: hidden;
+}
+.lab-stack-head {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 600;
+}
+.lab-stack-head::-webkit-details-marker {
+  display: none;
+}
+.lab-stack-head:hover {
+  background: var(--tint);
+}
+.lab-stack-head:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+}
+.lab-stack-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.lab-stack-num {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal);
+  background: var(--tint);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.lab-stack-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.lab-stack-titles strong {
+  font-size: 16px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.lab-stack-titles small {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.lab-stack-right {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.lab-stack-count {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--soft);
+  white-space: nowrap;
+}
+.lab-stack-chev {
+  flex: none;
+  color: var(--teal);
+  transition: transform 0.18s ease;
+}
+.lab-stack[open] > .lab-stack-head {
+  border-bottom: 1px solid var(--rule);
+}
+.lab-stack[open] > .lab-stack-head .lab-stack-chev {
+  transform: rotate(180deg);
+}
+.lab-stack-body {
+  padding: 18px 20px 20px;
+  background: var(--bg);
+}
+@media (max-width: 600px) {
+  .lab-stack-head {
+    padding: 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .lab-stack-left {
+    gap: 10px;
+    flex: 1 1 200px;
+  }
+  .lab-stack-right {
+    margin-left: auto;
+  }
+  .lab-stack-body {
+    padding: 14px;
   }
 }

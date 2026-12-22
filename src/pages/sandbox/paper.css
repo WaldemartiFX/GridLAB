@@ -1,0 +1,183 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f1f5f8;
+  color: #101f34;
+  font:
+    15px/1.65 Arial,
+    ReportThai,
+    Tahoma,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+main {
+  margin: 24px auto;
+  background: #fff;
+  max-width: 1100px;
+  padding: 4%;
+  border-top: 6px solid #087269;
+}
+h1,
+h2,
+h3 {
+  margin: 18px 0 6px;
+  line-height: 1.45;
+  break-after: avoid;
+}
+h1 {
+  font-size: 30px;
+}
+h2 {
+  font-size: 24px;
+}
+h3 {
+  font-size: 17px;
+}
+p {
+  margin: 5px 0 12px;
+}
+.tag {
+  font:
+    bold 13px/1.6 Arial,
+    ReportThai,
+    sans-serif;
+  letter-spacing: 1px;
+  color: #006c60;
+}
+.note {
+  white-space: pre-wrap;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.pair > div {
+  padding: 12px;
+  background: #dcfaf2;
+  border-left: 3px solid #007d71;
+}
+.warn {
+  padding: 6px 12px;
+  color: #923620;
+  background: #fff1e6;
+}
+.wide {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  text-align: right;
+  padding: 6px 8px;
+  border-bottom: 1px solid #dce4eb;
+  white-space: nowrap;
+}
+th:first-child {
+  text-align: left;
+}
+@media screen and (max-width: 600px) {
+  th:first-child {
+    white-space: normal;
+    min-width: 125px;
+    max-width: 150px;
+    position: sticky;
+    left: 0;
+    background: #f3f7f9;
+  }
+  td {
+    white-space: nowrap;
+  }
+}
+td {
+  max-width: 350px;
+  white-space: normal;
+}
+thead {
+  background: #edf4f8;
+  color: #314963;
+}
+tr {
+  break-inside: avoid;
+}
+.case {
+  border-top: 1px solid #dce4eb;
+  margin-top: 24px;
+  padding-top: 20px;
+}
+@media (max-width: 600px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  main {
+    margin: 0;
+  }
+  td {
+    min-width: 85px;
+  }
+}
+@page {
+  size: A4 landscape;
+  margin: 13mm;
+  @bottom-right {
+    content: "GRIDLAB   " counter(page) " / " counter(pages);
+    font:
+      9pt Arial,
+      sans-serif;
+    color: #41566b;
+  }
+}
+@media print {
+  body,
+  main {
+    background: white;
+    font-size: 10pt;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+  .wide {
+    overflow: visible;
+  }
+  .short {
+    break-inside: avoid;
+  }
+  h2,
+  h3 {
+    margin: 9px 0 4px;
+  }
+  p {
+    margin: 4px 0 6px;
+  }
+  .case {
+    padding-top: 0;
+    break-before: page;
+    margin-top: 0;
+    border: 0;
+  }
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+  table {
+    font-size: 8.5pt;
+    line-height: 1.55;
+  }
+  th,
+  td {
+    padding: 2px 4px;
+    white-space: normal;
+    min-width: 0;
+    max-width: 90mm;
+  }
+  thead {
+    display: table-header-group;
+  }
+}

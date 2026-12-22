@@ -10,6 +10,7 @@ import {
   Search,
   Sun,
   Calculator,
+  Network,
   X,
 } from "lucide-react";
 import { StudyProvider, useStudy } from "./state";
@@ -24,11 +25,13 @@ import "./styles/app.css";
 const Reader = lazy(() => import("./pages/Lesson"));
 const Laboratory = lazy(() => import("./pages/Laboratory"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Sandbox = lazy(() => import("./pages/sandbox/Sandbox"));
 const nav = [
   ["home", "หน้าหลัก", House],
   ["book", "บทเรียน", BookOpen],
   ["lab", "ห้องทดลอง", FlaskConical],
   ["tools", "เครื่องมือ", Calculator],
+  ["sandbox", "Sandbox", Network],
   ["save", "ที่บันทึกไว้", Bookmark],
 ] as const;
 function route() {
@@ -145,6 +148,8 @@ function App() {
             <Reader key={id} index={+id} />
           ) : page === "save" ? (
             <Dashboard />
+          ) : page === "sandbox" ? (
+            <Sandbox />
           ) : page === "lab" && validLab ? (
             <Laboratory key={id} id={id as LabId} />
           ) : (

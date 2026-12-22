@@ -1,6 +1,6 @@
 {
   "name": "gridlab-learning",
-  "version": "0.16.0",
+  "version": "0.20.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,6 +11,10 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:offline": "node tests/offline.mjs",
+    "test:sandbox": "node tests/sandbox.mjs",
+    "test:phase2": "node tests/phase2.mjs",
+    "test:phase3": "node tests/phase3.mjs",
+    "test:phase4": "node tests/phase4.mjs",
     "test:ui": "node tests/browser.mjs"
   },
   "dependencies": {

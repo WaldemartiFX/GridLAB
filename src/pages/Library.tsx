@@ -173,14 +173,16 @@ export function Library({ mode, chapter }: { mode: string; chapter: number }) {
   const { state, update } = useStudy();
   const [filter, set] = useState(0),
     [value, query] = useState(""),
-    [opened, open] = useState(0);
+    [opened, open] = useState(0),
+    [stacks, setStacks] = useState<Record<number, boolean>>({});
   const home = mode === "home",
     isLab = mode === "lab" || mode === "tools";
+  const q = value.toLowerCase().trim();
   const ids = chapters
     .filter((c) => {
       const i = +c.chapter;
       return (
-        matches(c, value.toLowerCase().trim()) &&
+        matches(c, q) &&
         (!filter ||
           description[i - 1][1] === filter ||
           (filter === 8 && progressFor(i, state.done).finished) ||
@@ -219,6 +221,92 @@ export function Library({ mode, chapter }: { mode: string; chapter: number }) {
           ...labsAt(16),
         ] as LabId[])
       : labIds;
+  const labGroups = chapters
+    .map((ch) => {
+      const id = +ch.chapter;
+      const entries = items.filter((k) => {
+        if (labs[k][2] !== id) return false;
+        if (!q) return true;
+        return [
+          num(id),
+          "บทที่ " + id,
+          "บทที่ " + num(id),
+          ch.title,
+          description[id - 1][0],
+          k,
+          labs[k][0],
+          labs[k][1],
+        ]
+          .join(" ")
+          .toLowerCase()
+          .includes(q);
+      });
+      return { id, ch, entries };
+    })
+    .filter((g) => g.entries.length > 0);
+  const filteredLabCount = labGroups.reduce((n, g) => n + g.entries.length, 0);
+  const allOpen =
+    labGroups.length > 0 && labGroups.every((g) => Boolean(q || stacks[g.id]));
+  const toggleAllStacks = () => {
+    const next: Record<number, boolean> = {};
+    if (!allOpen) for (const g of labGroups) next[g.id] = true;
+    setStacks(next);
+  };
+  const renderCard = (k: LabId | number) => {
+    const lab = typeof k === "string" ? labs[k] : null;
+    const i = lab ? lab[2] : Number(k),
+      has = labsAt(i).length > 0,
+      { completed, total, finished } = progressFor(i, state.done);
+    return (
+      <article className="card" key={k}>
+        <Art
+          id={
+            k === "node"
+              ? 7
+              : k === "phasor"
+                ? 11
+                : k === "base"
+                  ? 8
+                  : i
+          }
+        />
+        <span className="tag">CHAPTER {num(i)}</span>
+        {!lab && <Save id={i} />}
+        <div className="details">
+          <h3>
+            {lab ? (
+              <a className="open" href={"#lab/" + k}>
+                {lab[0]}
+              </a>
+            ) : (
+              <button className="open" onClick={() => open(i)}>
+                {chapters[i - 1].title}
+              </button>
+            )}
+          </h3>
+          <p>{lab ? lab[1] : description[i - 1][0]}</p>
+          <div className="meta">
+            {lab ? (
+              <>
+                <SlidersHorizontal size={17} />
+                ปรับค่าจำลอง<b>เปิดเครื่องมือ ↗</b>
+              </>
+            ) : (
+              <>
+                <BookOpen size={17} />
+                {total
+                  ? finished
+                    ? "เรียนจบแล้ว"
+                    : completed + " / " + total + " บทเรียน"
+                  : "สารบัญเท่านั้น"}
+                {has && <b>มีห้องทดลอง</b>}
+              </>
+            )}
+          </div>
+        </div>
+      </article>
+    );
+  };
   return (
     <>
       {home && <Hero />}
@@ -240,6 +328,16 @@ export function Library({ mode, chapter }: { mode: string; chapter: number }) {
             )}
           </>
         )}
+        {isLab && (
+          <input
+            className="wideSearch"
+            aria-label="ค้นหาห้องทดลอง"
+            type="search"
+            placeholder="ค้นหาชื่อห้องทดลอง เลขบท หรือหัวข้อ"
+            value={value}
+            onChange={(e) => query(e.target.value)}
+          />
+        )}
         {mode === "tools" && (
           <div className="callout">
             คำนวณจากข้อมูลของคุณ และส่งออกผลเป็น CSV ได้ทุกเครื่องมือ ·
@@ -251,9 +349,20 @@ export function Library({ mode, chapter }: { mode: string; chapter: number }) {
         <div className="row heading">
           <h2>
             {title}
-            <span className="count">{isLab ? items.length : ids.length}</span>
+            <span className="count">
+              {isLab ? filteredLabCount : ids.length}
+            </span>
           </h2>
           <div className="controls">
+            {isLab && !q && (
+              <button
+                type="button"
+                className="chip"
+                onClick={toggleAllStacks}
+              >
+                {allOpen ? "พับทั้งหมด" : "กางทั้งหมด"}
+              </button>
+            )}
             {!isLab && (
               <div className="filter">
                 <i>
@@ -290,64 +399,59 @@ export function Library({ mode, chapter }: { mode: string; chapter: number }) {
             </div>
           </div>
         </div>
-        <div className={"cards" + (state.list ? " list" : "")}>
-          {(isLab ? items : ids).map((k) => {
-            const lab = typeof k === "string" ? labs[k] : null;
-            const i = lab ? lab[2] : Number(k),
-              has = labsAt(i).length > 0,
-              { completed, total, finished } = progressFor(i, state.done);
-            return (
-              <article className="card" key={k}>
-                <Art
-                  id={
-                    k === "node"
-                      ? 7
-                      : k === "phasor"
-                        ? 11
-                        : k === "base"
-                          ? 8
-                          : i
-                  }
-                />
-                <span className="tag">CHAPTER {num(i)}</span>
-                {!lab && <Save id={i} />}
-                <div className="details">
-                  <h3>
-                    {lab ? (
-                      <a className="open" href={"#lab/" + k}>
-                        {lab[0]}
-                      </a>
-                    ) : (
-                      <button className="open" onClick={() => open(i)}>
-                        {chapters[i - 1].title}
-                      </button>
-                    )}
-                  </h3>
-                  <p>{lab ? lab[1] : description[i - 1][0]}</p>
-                  <div className="meta">
-                    {lab ? (
-                      <>
-                        <SlidersHorizontal size={17} />
-                        ปรับค่าจำลอง<b>เปิดเครื่องมือ ↗</b>
-                      </>
-                    ) : (
-                      <>
-                        <BookOpen size={17} />
-                        {total
-                          ? finished
-                            ? "เรียนจบแล้ว"
-                            : completed + " / " + total + " บทเรียน"
-                          : "สารบัญเท่านั้น"}
-                        {has && <b>มีห้องทดลอง</b>}
-                      </>
-                    )}
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-          {!isLab && !ids.length && <p className="empty">ไม่พบบทที่ตรงกับตัวกรอง</p>}
-        </div>
+        {isLab ? (
+          <div className="lab-stacks">
+            {labGroups.map(({ id, ch, entries }) => {
+              const isOpen = Boolean(q || stacks[id]);
+              return (
+                <details className="panel lab-stack" open={isOpen} key={id}>
+                  <summary
+                    className="lab-stack-head"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      if (q) return;
+                      setStacks((prev) => ({ ...prev, [id]: !prev[id] }));
+                    }}
+                  >
+                    <span className="lab-stack-left">
+                      <span className="lab-stack-num">บทที่ {num(id)}</span>
+                      <span className="lab-stack-titles">
+                        <strong>{description[id - 1][0]}</strong>
+                        <small>{ch.title}</small>
+                      </span>
+                    </span>
+                    <span className="lab-stack-right">
+                      <span className="lab-stack-count">
+                        {entries.length}{" "}
+                        {mode === "tools" ? "เครื่องมือ" : "ห้องทดลอง"}
+                      </span>
+                      <ChevronDown
+                        className="lab-stack-chev"
+                        size={18}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </summary>
+                  {isOpen && (
+                    <div className="lab-stack-body">
+                      <div className={"cards" + (state.list ? " list" : "")}>
+                        {entries.map((k) => renderCard(k))}
+                      </div>
+                    </div>
+                  )}
+                </details>
+              );
+            })}
+            {!labGroups.length && (
+              <p className="empty">ไม่พบห้องทดลองที่ตรงกับคำค้นหา</p>
+            )}
+          </div>
+        ) : (
+          <div className={"cards" + (state.list ? " list" : "")}>
+            {ids.map((k) => renderCard(k))}
+            {!ids.length && <p className="empty">ไม่พบบทที่ตรงกับตัวกรอง</p>}
+          </div>
+        )}
         {!isLab && (
           <>
             {mode === "book" && (

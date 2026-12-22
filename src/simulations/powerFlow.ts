@@ -274,6 +274,42 @@ export function jacobian(Y: Matrix, s: State, relative = true) {
     return c(value / (relative ? 1 : mag(v[j])));
   });
 }
+// Larger real Newton systems use pivoted elimination without allocating complex
+// temporaries for every multiply. Preserve the original Jacobian for teaching.
+function realNewton(A: Matrix, rhs: number[]) {
+  const n = A.length,
+    rows = A.map((row, i) =>
+      Float64Array.from([...row.map((z) => z.re), rhs[i]]),
+    );
+  const scale = Math.max(
+    ...rows.map((row) =>
+      row.subarray(0, n).reduce((a, x) => a + Math.abs(x), 0),
+    ),
+  );
+  for (let k = 0; k < n; k++) {
+    let j = k;
+    for (let i = k + 1; i < n; i++)
+      if (Math.abs(rows[i][k]) > Math.abs(rows[j][k])) j = i;
+    if (Math.abs(rows[j][k]) <= 1e-13 * scale)
+      throw Error("เมทริกซ์จาโคเบียนใกล้เอกฐาน");
+    [rows[k], rows[j]] = [rows[j], rows[k]];
+    const pivot = rows[k];
+    for (let i = k + 1; i < n; i++) {
+      const row = rows[i];
+      if (row[k] === 0) continue;
+      const ratio = row[k] / pivot[k];
+      for (let j = k + 1; j <= n; j++) row[j] -= ratio * pivot[j];
+    }
+  }
+  const x = Array<number>(n);
+  for (let i = n - 1; i >= 0; i--) {
+    let s = rows[i][n];
+    for (let j = i + 1; j < n; j++) s -= rows[i][j] * x[j];
+    x[i] = s / rows[i][i];
+    finite(x[i]);
+  }
+  return x;
+}
 function realSystem(A: Matrix) {
   const f = factor(A);
   return (b: number[]) => f.solve(b.map((x) => c(x))).v.map((t) => t.re);
@@ -316,7 +352,10 @@ function gauss(g: Grid, Y: Matrix, s: Step, alpha: number) {
 function newton(Y: Matrix, s: Step, relative: boolean) {
   const { p, q } = s.spec;
   s.J = jacobian(Y, s, relative);
-  const dx = realSystem(s.J)(s.mismatch);
+  const dx =
+    s.J.length >= 20
+      ? realNewton(s.J, s.mismatch)
+      : realSystem(s.J)(s.mismatch);
   s.dx = dx;
   return s.v.map((v, i) =>
     i === 0

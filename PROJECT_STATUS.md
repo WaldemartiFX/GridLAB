@@ -1,4 +1,35 @@
-# GRIDLAB · 0.16.0 · 21 December 2026
+# GRIDLAB · 0.20.0 · 22 December 2026
+
+## Engineering Sandbox · Phase 4
+
+- **Sandbox → โครงงานและรายงาน** saves named projects and cases, compares two inputs and their recalculated electrical results, and opens either case in the existing editor or solver. The project library uses browser storage. Use the versioned JSON export for backups, file-based offline use and transfer between machines. The single-grid JSON format remains available.
+- [Guide and worked example](ENGINEERING_SANDBOX.md) covers load scaling, AC branch outages, the optional full and reduced Zbus calculations, the common angle reference, fault comparison and offline reports. The [six-bus example](examples/GRIDLAB-6bus.gridlab.json) includes three cases and a standalone [HTML report](examples/GRIDLAB-6bus.html) with a [PDF printout](examples/GRIDLAB-6bus.pdf). Stability exercises remain in Chapter 16.
+- The TypeScript, web and single-file builds passed. All 358 tests in 23 suites passed. Edge exercised the editor at eight widths and the solver, protection and project views at 1440 and 375 px on the web and 768 and 320 px offline. The project suite checked imports, exported data, N−1, Zbus, the print action and browser PDF generation. Automated accessibility checks passed at the two web widths. The independent offline run opened 74 readings and 87 labs in Chapters 8–16 without HTTP requests. The 32 content files and both Thai editing reports match d804165.
+- Testing used simulated viewports and educational networks. Browser storage quotas and the print dialog depend on the device. Vite still reports a large pre-existing Laboratory chunk.
+
+## Grid Sandbox · Phase 3 · 0.19.0
+
+- **Sandbox → ฟอลต์และรีเลย์** studies three-phase, SLG, LL and double-line-to-ground faults at a bus or a chosen percentage along a line. The fault model shares the AC solution and project with the Phase 1 editor and Phase 2 presets. The optional protection field in version 1 JSON stores settings only. Simulated breaker trips leave the original wiring unchanged.
+- [Fault and protection guide](FAULT_PROTECTION.md) describes the 3-bus exercise, AC initialization, sequence assumptions, IEC curves, contact timing, relay grading, topology changes and numerical checks. See src/simulations/faultNetwork.ts, relay.ts and protection.ts. Chapter content and the two Thai editing reports match d804165.
+- TypeScript, production and single-file builds passed along with 348 tests in 22 suites. Tests include four analytical radial cases, the four IEEE systems, breaker failure, simultaneous trips, residual protection, mesh backfeed and project validation. The editor passed eight viewport widths. The solver and protection suites passed Edge at 1440 and 375 px on the web and 768 and 320 px offline, including exports, JSON reloads, and automated accessibility checks at both web widths. The separate offline suite opened 74 readings and 87 labs without HTTP requests. No physical device, hardware relay or field validation was performed. Vite retains its large-chunk warning for the Laboratory bundle.
+
+## Grid Sandbox · Phase 2 (0.18.0)
+
+- Open **Sandbox → เริ่มโครงข่าย · IEEE** to load the 3- and 5-bus exercises or IEEE 14, 30, 57 and 118. **คำนวณทีละขั้น** uses the live project, including a saved or newly drawn system. It shows bus admittance contributions, current and power substitution, mismatch, Jacobian entries, voltage corrections, convergence history and generator limit restarts.
+- The project format still reads version 1 files. It adds optional study identifiers and shunts, allows missing voltage bases and branch ratings, and supports 120 buses and 240 branches. A compact diagram handles more than eight buses. Cases, coordinates, reference solutions, fonts and code are bundled for offline use.
+- [The solver guide](STEP_SOLVER.md) gives sources, units, numeric examples, conversion rules and comparison tolerances. An independent rectangular current calculation checks the six default systems. IEEE 118 uses B69 as the reference. Initial cases leave reactive limits disabled. A changed network is compared to the original by bus number.
+- TypeScript and the production and single-file builds pass. The 332 Vitest cases in 21 suites include all bus results, an independent Jacobian test and nonconvergence. The previous chapter and Phase 1 records below refer to their respective releases. The 32 files under src/content and both Thai language reports still match d804165. No hosting changes.
+
+- The editor passed regression checks at eight viewport widths. The Phase 2 suite exercised every preset, the walkthrough, shunt editing, undo, reference comparison, CSV exports, IEEE 118 JSON round trips, failed solves and islanding in Edge at 1440 and 375 px on the web and 768 and 320 px offline. Automated WCAG A/AA rule checks passed on the default and IEEE 14 walkthrough views at 1440 and 375 px. Physical devices were not tested. The single-file regression also opened 74 readings and 87 labs in chapters 8–16 with no HTTP requests.
+
+## Grid Sandbox · Phase 1 (0.17.0)
+
+- The new #sandbox route adds a single-line editor and animated AC power flow to the existing navigation, including the offline bundle. Chapter routes, 150 lessons, 160 labs and learner progress are unchanged. The 32 files under src/content and both Thai language reports match the polished source in d804165.
+- The project schema, network conversion and electrical checks live in src/simulations/gridProject.ts. The editor, diagram, property controls and tables live in src/pages/sandbox. The model reuses the Chapter 9 Newton–Raphson implementation. See [Grid Sandbox](GRID_SANDBOX.md) for the six-bus teaching example, the four-bus reference, solver limits and data format.
+- Separate local storage holds the current drawing. JSON files transfer projects between browser profiles and the offline app. CSV exports the selected result table. The first release supports 12 buses, 24 branches and one load and one generator per bus. The workspace models balanced steady-state AC operation.
+- New checks live in tests/gridProject.test.ts and tests/sandbox.mjs. Run the latter with npm.cmd run test:sandbox after building the production site and the single-file export. Earlier chapter verification records below describe the 0.16.0 baseline.
+- TypeScript, production build and all 323 Vitest cases across 20 suites passed. The full chapter regression passed at 1440, 375, 768 and 320 px. The offline regression opened 74 readings and 87 labs in Chapters 8–16 with zero HTTP requests. The Sandbox checks cover eight viewport widths, including two offline sessions, keyboard and simulated touch input, drag and drop, JSON round trips, CSV data, reduced motion, islanding and multi-generator limits. Automated WCAG A/AA checks on the default editor at 1440 and 375 px passed after correcting SVG names and playback text. No physical phones or independent instructor review were used.
+- The lazy Sandbox bundle is 49.96 kB (17.06 kB gzip). Vite flags the separate 505.37 kB Laboratory chunk (140.67 kB gzip) for possible future splitting. No change was made to deployment or hosting.
 
 ## Delivered scope
 
@@ -132,6 +163,6 @@
 
 ## Next implementation work
 
-1. With all sixteen chapters available, revisit the comparison with online power engineering courses and interactive teaching sites.
+1. The next proposed phase extends step-by-step solutions to user drawings and adds independently validated reference systems. Protection coordination and broader cross-study integration remain future work.
 2. Seek independent instructor review, especially the Table 16.7 discrepancy. Further extensions could include the optional appendix material and comparison against independently reproduced studies.
 3. Before public distribution, review content and asset rights, provide third-party notices and test hosting, caching, worker loading and mobile accessibility on target devices.

@@ -2,6 +2,14 @@
 
 ## Source control and conventions
 
+[Engineering Sandbox](ENGINEERING_SANDBOX.md) describes scenario capture, the common angle reference, load scaling and branch contingencies, the AC network Zbus residual and the six-bus regression case. The same solver is used by the editor, the project view and the exported report.
+
+[Fault and protection simulation](FAULT_PROTECTION.md) extends the Chapter 10–12 models to the current Sandbox project. It initializes a fixed-impedance load equivalent and generator internal voltages from the converged AC state. Relay clocks use local terminal measurements, with a new network solution at each successful breaker operation. The example timings describe idealized educational inputs. No actual relay settings or equipment ratings are inferred.
+
+[Step-by-step AC solver and test systems](STEP_SOLVER.md) documents the trace, admittance contributions, real Jacobian, case conversion, reactive shunts and independent rectangular reference calculation. The reference generator operates on the original numerical data and does not import the learning app. The 3- and 5-bus exercises are teaching examples. The four IEEE datasets retain their MATPOWER case identifiers.
+
+[Grid Sandbox](GRID_SANDBOX.md) describes the editable network format, per-unit bases, transformer tap convention, independent checks of terminal powers and the active-set checks for generator limits. The editor reuses the Chapter 9 AC solver.
+
 [Chapter 16 verification](STABILITY.md) covers the rotor, inertia bases, topology-derived power transfer, independent checks of critical time, two-generator network reduction, step-by-step integration and the discrepancy in Table 16.7. The SMIB benchmark below uses the independent reactances from the project specification.
 
 [Chapter 15 verification](STATE_ESTIMATION.md) covers linear and AC state estimation, measurement covariance, chi-square tails, bad data and observability, Jacobian checks, and differences from the scan on printed pages 676, 677 and 682.
