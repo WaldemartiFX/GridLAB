@@ -627,7 +627,7 @@ export function study(
         ["Vᵣ ต่อรีแอกเตอร์", z.open, "kV"],
         ["Regulation เดิม", s.reg, "%"],
         ["หลังชดเชย", z.reg, "%"],
-        ["ซัสเซปแตนซ์โหลด", -l.Y.im * last * 1e4, "µS"],
+        ["ซัสเซปแตนซ์รีแอกเตอร์", -l.Y.im * last * 1e4, "µS"],
         ["Q รีแอกเตอร์", (z.open ** 2 * l.Y.im * last) / 100, "Mvar"],
         ...parts("A รวม", a),
       ],

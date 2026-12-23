@@ -106,7 +106,7 @@ function OneLine({
   return (
     <div className="ad-network">
       <Diagram
-        box={n === 2 ? "0 0 340 122" : five ? "0 0 340 290" : "0 0 340 207"}
+        box={n === 2 ? "0 0 340 148" : five ? "0 0 340 290" : "0 0 340 207"}
         label={
           "ขนาดแรงดัน pu กับกำลังจริง " +
           (n === 2 ? "pu" : "MW") +
@@ -118,7 +118,8 @@ function OneLine({
                 " " +
                 (e.on ? (n === 2 ? d(e.from.re, 4) : pct(e.from.re)) : "ปลด"),
             )
-            .join(" · ")
+            .join(" · ") +
+          (n === 2 ? " · รีแอกเตอร์ j6 pu จากบัส 1 ลงจุดอ้างอิง" : "")
         }
       >
         {lines.map((e, k) => {
@@ -206,9 +207,20 @@ function OneLine({
           );
         })}
         {n === 2 && (
-          <text x="169" y="99" textAnchor="middle">
-            X = 0.25 pu
-          </text>
+          <>
+            <text x="169" y="99" textAnchor="middle">
+              X = 0.25 pu
+            </text>
+            <path
+              d="M49 87V95a5 5 0 0 1 0 10a5 5 0 0 1 0 10a5 5 0 0 1 0 10V133M37 133H61M41 137H57M45 141H53"
+              stroke={blue}
+              strokeWidth="2"
+              fill="none"
+            />
+            <text x="64" y="115">
+              j6 pu
+            </text>
+          </>
         )}
         {n > 2 && (
           <text

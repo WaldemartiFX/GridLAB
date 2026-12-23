@@ -147,10 +147,41 @@ describe("§§16.6–16.7 and §§16.11–16.12 first-swing limits", () => {
     const a = factors();
     for (const { h, t } of a.trace) {
       const b = factors(h);
-      expect(b.cca).toBeCloseTo(a.cca, 12);
-      expect(Math.abs(b.cct - t)).toBeLessThan(1e-8);
+      expect(b.cca!).toBeCloseTo(a.cca!, 12);
+      expect(Math.abs(b.cct! - t)).toBeLessThan(1e-8);
     }
     expect(factors(4, 0.2, 0.4, 0.25).x).toBeCloseTo(0.3, 12);
+  });
+  // Each Pm reaches a different early exit in the critical-angle search.
+  it.each([0.5, 0.61, 0.65])(
+    "reports first-swing stability for every clearing time at Pm = %s",
+    (pm) => {
+      const a = transfer(pm);
+      expect(a.r.secure).toBe(true);
+      expect(a.r.reason).toContain("ไม่ว่าจะตัดฟอลต์เมื่อใด");
+      expect(a.cca).toBeNull();
+      expect(a.cct).toBeNull();
+      for (let ms = 50; ms <= 1000; ms += 50) {
+        const { r, du } = transfer(pm, 2.1, 0.808, 1.5, 5, 60, ms);
+        expect(r.verdict).not.toBe("lost");
+        expect(r.max).toBeLessThan(du!);
+      }
+    },
+  );
+  it("keeps ordinary and unrecoverable cases apart from the always-stable one", () => {
+    expect(transfer().r.secure).toBe(false);
+    const weak = clearingStudy(50, 5, 4, 0.8, 1.6).r;
+    expect(weak.secure).toBe(false);
+    expect(weak.reason).not.toContain("ไม่ว่าจะตัดฟอลต์เมื่อใด");
+  });
+  it("keeps the power limits when the stability factors have no critical time", () => {
+    const a = factors(4, 0.2, 0.4, 0, 0.5);
+    expect(a.cca).toBeNull();
+    expect(a.cct).toBeNull();
+    expect(a.trace).toEqual([]);
+    expect(a.pre).toBeCloseTo(2.1, 12);
+    expect(a.post).toBeCloseTo(1.5, 12);
+    expect(a.reason).toContain("ไม่ว่าจะตัดฟอลต์เมื่อใด");
   });
   it("sums relay seconds and breaker cycles and handles a missing equilibrium", () => {
     const a = clearingStudy(),

@@ -135,7 +135,7 @@ function PhaseData({
   const bus = state.busVolts.get(at)!;
   return (
     <details className="panel sg-notes fp-phase">
-      <summary>กระแสและแรงดันรายเฟส · อิมพีแดนซ์เทเวนิน</summary>
+      <summary>กระแสและแรงดันรายเฟส · อิมพีแดนซ์เทวีนิน</summary>
       <div className="sg-flex">
         <p>เฟสเซอร์ RMS ในเหตุการณ์ที่เลือก · มุมอ้างอิงเฟส a</p>
         <label>

@@ -473,3 +473,19 @@ it("Chapter 16 appends twelve reviewed readings and links thirteen experiments",
   }
   expect(lessons[149].review).toHaveLength(4);
 });
+it("spells Kron, Thévenin and lagging one way across the app", () => {
+  const sources = import.meta.glob<string>("../src/**/*.{ts,tsx}", {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  });
+  expect(Object.keys(sources).length).toBeGreaterThan(100);
+  // Synchronous (ซิงโครนัส) shares letters with the rejected spelling of Kron.
+  const rejected = /(?<!ซิง)โครน|เทเวนิน|ตามหลัง/;
+  const found = Object.entries(sources).flatMap(([file, text]) =>
+    text
+      .split("\n")
+      .flatMap((row, i) => (rejected.test(row) ? [file + ":" + (i + 1)] : [])),
+  );
+  expect(found).toEqual([]);
+});

@@ -866,12 +866,16 @@ function margin(v: number[]): Data {
         <div className="ad-heading">
           ความเฉื่อยและเวลาวิกฤต <span>H = {v[0]} s</span>
         </div>
-        <Plot
-          series={[line("เวลาวิกฤต", a.trace, (s) => [s.h, s.t * 1000])]}
-          x="H (s)"
-          y="CCT (ms)"
-          cursor={v[0]}
-        />
+        {a.reason ? (
+          <div className="ad-inspect">{a.reason}</div>
+        ) : (
+          <Plot
+            series={[line("เวลาวิกฤต", a.trace, (s) => [s.h, s.t * 1000])]}
+            x="H (s)"
+            y="CCT (ms)"
+            cursor={v[0]}
+          />
+        )}
         <Table
           title={"เพดานกำลังส่งเมื่อ X สุทธิต่อสายเท่ากับ " + d(a.x) + " pu"}
           heads={labels}
@@ -880,18 +884,21 @@ function margin(v: number[]): Data {
         <PowerPlot a={{ ...a, pm: v[4] }} />
       </>
     ),
-    caption:
-      "กราฟบนเปลี่ยนเฉพาะ H จึงใช้สัดส่วน √H ได้ เมื่อเปลี่ยนรีแอกแตนซ์ ระบบคำนวณเส้นกำลังและหาขอบเขตใหม่",
+    caption: a.reason
+      ? "ชุดนี้ไม่มีเวลาวิกฤต จึงไม่แสดงกราฟเทียบกับ H ลองเพิ่ม Pm จนขอบเขตปรากฏ"
+      : "กราฟบนเปลี่ยนเฉพาะ H จึงใช้สัดส่วน √H ได้ เมื่อเปลี่ยนรีแอกแตนซ์ ระบบคำนวณเส้นกำลังและหาขอบเขตใหม่",
     values: [
       ["X สายสุทธิ", a.x, "pu"],
       ["δ₀", a.d0 / rad, "°"],
-      ["CCA", a.cca / rad, "°"],
-      ["CCT", a.cct * 1000, "ms"],
+      ["CCA", degrees(a.cca), "°"],
+      ["CCT", ms(a.cct), "ms"],
     ],
-    trace: {
-      columns: ["H ที่สำรวจ (s)", "CCT ที่สำรวจ (ms)"],
-      rows: () => a.trace.map((s) => [s.h, 1000 * s.t]),
-    },
+    trace: a.trace.length
+      ? {
+          columns: ["H ที่สำรวจ (s)", "CCT ที่สำรวจ (ms)"],
+          rows: () => a.trace.map((s) => [s.h, 1000 * s.t]),
+        }
+      : undefined,
   };
 }
 function study(v: number[]): Data {

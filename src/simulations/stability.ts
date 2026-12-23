@@ -265,14 +265,27 @@ export function factors(H = 4, xd = 0.2, xl = 0.4, comp = 0, pm = 1, f = 60) {
     fault = 1.05 / (3 * xg + x);
   const result = transfer(pm, pre, fault, post, H, f, 150);
   const { cct, cca, r } = result;
-  if (cct === null || cca === null)
+  if (!r.secure && (cct === null || cca === null))
     throw Error(r.reason || "ยังหาเวลาวิกฤตในช่วงที่กำหนดไม่ได้");
   // For D=0, δ(t) depends on t/√H for fixed power curves.
-  const trace = seq(33).map((i) => ({
-    h: 2 + i * 0.25,
-    t: cct * Math.sqrt((2 + i * 0.25) / H),
-  }));
-  return { x, pre, post, fault, cca, cct, d0: r.parameters.d0, trace };
+  const trace =
+    cct === null
+      ? []
+      : seq(33).map((i) => ({
+          h: 2 + i * 0.25,
+          t: cct * Math.sqrt((2 + i * 0.25) / H),
+        }));
+  return {
+    x,
+    pre,
+    post,
+    fault,
+    cca,
+    cct,
+    d0: r.parameters.d0,
+    trace,
+    reason: r.reason,
+  };
 }
 export function clearingStudy(
   relay = 50,

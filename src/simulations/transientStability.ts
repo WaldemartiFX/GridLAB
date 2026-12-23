@@ -69,7 +69,13 @@ export function areas(pm: number, m: Model, dc: number) {
   return { acc, dec, margin: dec - acc };
 }
 
-type Boundary = { cca: number | null; cct: number | null; reason: string };
+// secure: even an uncleared fault turns the rotor back before δu, so no limit exists.
+type Boundary = {
+  cca: number | null;
+  cct: number | null;
+  reason: string;
+  secure: boolean;
+};
 // Undamped outward swing only. Compare numerical kinetic energy to remaining
 // post-fault potential barrier, independently of the analytical CCA.
 function critical(p: Scenario, m: Model): Boundary {
@@ -78,7 +84,14 @@ function critical(p: Scenario, m: Model): Boundary {
     cca,
     cct: null,
     reason,
+    secure: false,
   });
+  const secure = {
+    ...none(
+      "เสถียรในการแกว่งครั้งแรกไม่ว่าจะตัดฟอลต์เมื่อใด เพราะโรเตอร์วกกลับเองก่อนถึง δu จึงไม่มี CCA และ CCT",
+    ),
+    secure: true,
+  };
   if (du === null) return none("ไม่มีสมดุลหลังตัดฟอลต์ที่เสถียร");
   if (p.D !== 0) return none("คำนวณ CCA และ CCT เฉพาะกรณี D = 0");
   if (fault >= pre || fault >= post)
@@ -88,9 +101,10 @@ function critical(p: Scenario, m: Model): Boundary {
   const cosine =
     (p.pm * (du - d0) + post * Math.cos(du) - fault * Math.cos(d0)) /
     (post - fault);
-  if (Math.abs(cosine) > 1) return none("ไม่มีราก CCA ในโดเมนจริง");
+  // Clearing at once is stable here, so a root below -1 or beyond δu means no limit.
+  if (cosine < -1) return secure;
   const cca = Math.acos(cosine);
-  if (cca <= d0 || cca >= du) return none("รากอยู่นอกช่วงแกว่งแรก");
+  if (cca >= du) return secure;
   const rate = m.rates(fault);
   const residual = (s: State) =>
     s.d >= du ? -1 : areas(p.pm, m, s.d).dec - p.H * ws * s.w ** 2;
@@ -101,7 +115,7 @@ function critical(p: Scenario, m: Model): Boundary {
     const h = Math.min(p.dt, limit - t),
       next = rk4(y, h, rate);
     finite(next.d, next.w);
-    if (next.w <= 0) return none("โรเตอร์วกกลับระหว่างฟอลต์ก่อนพบขอบเขต");
+    if (next.w <= 0) return secure;
     if (residual(next) <= 0) {
       let lo = 0,
         hi = h;
@@ -110,7 +124,7 @@ function critical(p: Scenario, m: Model): Boundary {
         if (residual(rk4(y, mid, rate)) > 0) lo = mid;
         else hi = mid;
       }
-      return { cca, cct: t + (lo + hi) / 2, reason: "" };
+      return { cca, cct: t + (lo + hi) / 2, reason: "", secure: false };
     }
     y = next;
     t += h;
